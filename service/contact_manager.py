@@ -43,7 +43,6 @@ class ContactManager:
             contact.name = new_name
             contact.phone_number = new_phone
             return True
-
         
     # Delete Contact
     def delete_contact(self, contact_id):
@@ -53,3 +52,12 @@ class ContactManager:
             return True
         else:
             return False
+        
+    def search_contacts(self,query):
+        matching_contacts = []
+        query = query.lower()
+        for contact in self.contacts:
+            if query in contact.name.lower() or query in contact.phone_number:
+                matching_contacts.append(contact)
+        return matching_contacts
+    
