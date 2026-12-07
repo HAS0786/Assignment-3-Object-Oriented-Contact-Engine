@@ -11,7 +11,7 @@ class ContactManager:
             raise TypeError("Expected a Contact object")
         
     # read all Contact
-    def get_all_contact(self):
+    def get_all_contacts(self):
         return self.contacts
     
     # read (get) contact via ID
@@ -20,3 +20,13 @@ class ContactManager:
             if contact.id == contact_id:
                 return contact
         return None
+    
+    # Update Contact
+    def update_contact(self, contact_id, new_name,new_phone):
+        contact = self.get_contact_by_id(contact_id)
+        if contact is not None: 
+            contact.name = new_name
+            contact.phone_number = new_phone
+            return True
+        else:
+            return False 
