@@ -30,3 +30,12 @@ class ContactManager:
             return True
         else:
             return False 
+        
+    # Delete Contact
+    def delete_contact(self, contact_id):
+        contact = self.get_contact_by_id(contact_id)
+        if contact is not None:
+            self.contacts.remove(contact)
+            return True
+        else:
+            return False

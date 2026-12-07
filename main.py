@@ -24,10 +24,14 @@ print(getcontact)
 updateContact = manager.update_contact(2, "Ali","324233333324")
 
 # check updated Contacts
-allContact = manager.get_all_contacts()
+# allContact = manager.get_all_contacts()
 
-for contact in allContact:
-    print(contact)
+# for contact in allContact:
+#     print(contact)
+    
+    
+deleteContact = manager.delete_contact(1)
+print(manager.get_contact_by_id(1))
 
 
 
