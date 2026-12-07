@@ -14,4 +14,9 @@ class ContactManager:
     def get_all_contact(self):
         return self.contacts
     
-    
+    # read (get) contact via ID
+    def get_contact_by_id(self, contact_id):
+        for contact in self.contacts:
+            if contact.id == contact_id:
+                return contact
+        return None

@@ -15,3 +15,8 @@ allContact = manager.get_all_contact()
 
 for contact in allContact:
     print(contact)
+
+getcontact = manager.get_contact_by_id(1)
+
+print(getcontact)
+
