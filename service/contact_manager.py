@@ -10,4 +10,8 @@ class ContactManager:
         else:
             raise TypeError("Expected a Contact object")
         
- 
+    # read all Contact
+    def get_all_contact(self):
+        return self.contacts
+    
+    

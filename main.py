@@ -11,4 +11,7 @@ manager.add_contact(contact1)
 manager.add_contact(contact2)
 # manager.add_contact("Ali")
 
+allContact = manager.get_all_contact()
 
+for contact in allContact:
+    print(contact)
