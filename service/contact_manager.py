@@ -1,4 +1,6 @@
 from models.contact import Contact
+from service.phone_utils import normalize_phone
+
 class ContactManager:
     def __init__(self):
         self.contacts = []
@@ -6,6 +8,11 @@ class ContactManager:
     # Add the Contact in List
     def add_contact(self, contact):
         if isinstance(contact, Contact):        
+                contact.phone_number = normalize_phone(contact.phone_number)
+                
+                for existing_contact in self.contacts:
+                    if existing_contact.phone_number == contact.phone_number:
+                        raise ValueError("Phone number already exists in the contact list.")
                 self.contacts.append(contact)
         else:
             raise TypeError("Expected a Contact object")
@@ -24,12 +31,19 @@ class ContactManager:
     # Update Contact
     def update_contact(self, contact_id, new_name,new_phone):
         contact = self.get_contact_by_id(contact_id)
-        if contact is not None: 
+        if contact is None:
+            return False
+        else: 
+            new_phone = normalize_phone(new_phone)
+            for existing_contact in self.contacts:
+                if existing_contact.id != contact_id:
+                    if existing_contact.phone_number == new_phone:
+                    raise ValueError("Phone number already exists in the contact list.")
+            
             contact.name = new_name
             contact.phone_number = new_phone
             return True
-        else:
-            return False 
+
         
     # Delete Contact
     def delete_contact(self, contact_id):
